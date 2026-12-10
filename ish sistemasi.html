@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Chinni Sex">
+<meta name="theme-color" content="#0f172a">
+<title>Chinni Sex — Ish, List, Filial va Narx Tizimi</title>
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --accent: #2563eb;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --danger: #dc2626;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 92px; min-height: 100vh; }
+
+  .topbar {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: white;
+    padding: calc(env(safe-area-inset-top, 16px) + 12px) 16px 14px;
+    position: sticky; top: 0; z-index: 40;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+  }
+  .topbar-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .brand { font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .month-badge { background: rgba(255,255,255,0.14); padding: 5px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+
+  .container { max-width: 1040px; margin: 0 auto; padding: 14px; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+  @media (min-width: 680px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+  .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+  .kpi-label { font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+  .kpi-val { font-size: 17px; font-weight: 800; color: var(--text); }
+  .kpi-val.green { color: var(--success); }
+  .kpi-val.red { color: var(--danger); }
+  .kpi-val.blue { color: var(--accent); }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
+  .card-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .hint { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+  .action-chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+  @media (min-width: 640px) { .action-chips { grid-template-columns: repeat(4, 1fr); } }
+  .chip-btn {
+    border: 1px solid #cbd5e1; background: #f8fafc; color: var(--text);
+    border-radius: 12px; padding: 9px 10px; font-size: 12px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .chip-btn:active { background: #e2e8f0; }
+
+  textarea, input, select {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+    border-radius: 11px; font-size: 14px; background: #f8fafc; color: var(--text); outline: none;
+  }
+  textarea:focus, input:focus, select:focus { border-color: var(--primary); background: #fff; }
+  textarea { min-height: 82px; resize: vertical; font-family: inherit; }
+
+  .btn {
+    border: none; border-radius: 11px; padding: 10px 14px; font-size: 13px;
+    font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-blue { background: var(--accent); color: white; }
+  .btn-light { background: #e2e8f0; color: var(--text); }
+  .btn-danger { background: #fee2e2; color: var(--danger); }
+  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+
+  .form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 640px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
+  .field label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+  th { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; background: #f8fafc; }
+  td.num, th.num { text-align: right; }
+
+  .pill { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .pill-work { background: #dcfce7; color: #166534; }
+  .pill-adv { background: #fef3c7; color: #92400e; }
+  .pill-in { background: #dbeafe; color: #1e40af; }
+  .pill-out { background: #fee2e2; color: #991b1b; }
+
+  .status-msg { margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--primary-dark); }
+
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: rgba(255,255,255,0.97); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-around;
+    padding: 6px 4px calc(env(safe-area-inset-bottom, 8px) + 6px);
+    z-index: 50;
+  }
+  .nav-item {
+    background: none; border: none; color: var(--muted);
+    font-size: 10px; font-weight: 600; display: flex; flex-direction: column;
+    align-items: center; gap: 2px; cursor: pointer; padding: 4px 6px; border-radius: 8px;
+  }
+  .nav-item.active { color: var(--primary); font-weight: 800; background: #f0fdfa; }
+  .nav-item span.ico { font-size: 18px; }
+
+  .hidden { display: none !important; }
+  .empty { text-align: center; padding: 20px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-row">
+    <div class="brand">🏺 Chinni Sex Tizimi</div>
+    <div class="month-badge" id="monthBadge">2026-12</div>
+  </div>
+</div>
+
+<!-- 1. BOSH SAHIFA -->
+<div class="container" id="sec-home">
+  <div class="card">
+    <div class="card-title">
+      <span>⚡ Tezkor yozish (O'zi ajratib guruhlarga bo'ladi)</span>
+      <button type="button" class="btn btn-light btn-sm" id="btnSample">Namuna qo'yish</button>
+    </div>
+
+    <div class="action-chips">
+      <button type="button" class="chip-btn" id="chipWork">👷 Ish qo'shish</button>
+      <button type="button" class="chip-btn" id="chipOut">📤 Filialga ketdi</button>
+      <button type="button" class="chip-btn" id="chipIn">📥 Filialdan keldi</button>
+      <button type="button" class="chip-btn" id="chipAdv">💵 Avans berish</button>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:8px;">
+      <textarea id="quickText" placeholder="Masalan: Gulsanam opa 100-list piyola chizdi&#10;1-filial 50-list kosa bordi&#10;1-filial 20-list kosa keldi"></textarea>
+      <button type="button" class="btn btn-primary" id="btnProcess">➕ Ajratib guruhlarga qo'shish</button>
+    </div>
+    <div class="status-msg" id="quickStatus"></div>
+
+    <div class="hint">
+      • <code>Gulsanam opa 400-list tovoq orqasini loyladi</code> • <code>Xursanoy opa 8400ta piyola yuvdi</code><br>
+      • <code>Hasanboy 40-list kosa pechkachi</code> • <code>Gulsanam opa 200000 avans</code><br>
+      • <code>1-filial 66-list katta kosa bordi</code> • <code>1-filial 20-list katta kosa keldi</code>
+    </div>
+  </div>
+
+  <!-- KPI -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Bugun ishlab topilgan</div>
+      <div class="kpi-val green" id="kpiToday">0 so'm</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Shu oy ish haqi</div>
+      <div class="kpi-val" id="kpiEarned">0 so'm</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Shu oy avans</div>
+      <div class="kpi-val red" id="kpiAdv">0 so'm</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">To'lanadigan qoldiq</div>
+      <div class="kpi-val blue" id="kpiRem">0 so'm</div>
+    </div>
+  </div>
+
+  <!-- Ishchilar nima ish qildi -->
+  <div class="card">
+    <div class="card-title">
+      <span>👷 Kim nima ish qildi (<span id="tblMonth">2026-12</span>)</span>
+      <button type="button" class="btn btn-light btn-sm" id="btnGoWorkers">+ Ishchi qo'shish</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Ishchi</th>
+            <th>Qilgan ishlari (Idish • Jarayon)</th>
+            <th class="num">Dona</th>
+            <th class="num">List</th>
+            <th class="num">Ish haqi</th>
+            <th class="num">Avans</th>
+            <th class="num">Qoldiq</th>
+          </tr>
+        </thead>
+        <tbody id="homeWorkersBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Oxirgi yozuvlar -->
+  <div class="card">
+    <div class="card-title">
+      <span>📝 Oxirgi yozuvlar</span>
+      <button type="button" class="btn btn-light btn-sm" id="btnExportHome">📥 Excel (CSV)</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Vaqt</th>
+            <th>Turi</th>
+            <th>Nomi / Filial</th>
+            <th>Idish & Jarayon</th>
+            <th class="num">Miqdor</th>
+            <th class="num">Summa</th>
+            <th class="num">Amal</th>
+          </tr>
+        </thead>
+        <tbody id="recentLogsBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- 2. KIRITISH -->
+<div class="container hidden" id="sec-entry">
+  <div class="card">
+    <div class="card-title">➕ Qo'lda aniq kiritish</div>
+    <div class="form-grid">
+      <div class="field">
+        <label>Amal turi</label>
+        <select id="entryKind">
+          <option value="work">Ish kiritish (Ishchi / Yuvuvchi / Pechkachi)</option>
+          <option value="adv">Avans berish (Ishchi)</option>
+          <option value="branch">Filial harakati (Keldi / Ketti)</option>
+        </select>
+      </div>
+      <div class="field" id="grpWorker">
+        <label>Ishchi</label>
+        <select id="entryWorker"></select>
+      </div>
+      <div class="field hidden" id="grpBranch">
+        <label>Filial</label>
+        <select id="entryBranch"></select>
+      </div>
+      <div class="field hidden" id="grpDir">
+        <label>Yo'nalish</label>
+        <select id="entryDir">
+          <option value="ketdi">Ketti / Bordi (Chiqim)</option>
+          <option value="keldi">Keldi (Kirim)</option>
+        </select>
+      </div>
+      <div class="field" id="grpDish">
+        <label>Idish turi</label>
+        <select id="entryDish"></select>
+      </div>
+      <div class="field" id="grpProc">
+        <label>Ish jarayoni</label>
+        <select id="entryProc"></select>
+      </div>
+      <div class="field" id="grpUnit">
+        <label>O'lchov birligi</label>
+        <select id="entryUnit">
+          <option value="list">List (idish normasi bo'yicha donaga aylanadi)</option>
+          <option value="dona">Dona (ta)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label id="lblQty">Miqdor (yoki Avans summasi so'mda)</label>
+        <input type="number" id="entryQty" placeholder="Masalan: 100" inputmode="numeric">
+      </div>
+    </div>
+    <div style="margin-top:12px;">
+      <button type="button" class="btn btn-primary" style="width:100%;" id="btnSaveManual">Saqlash</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3. FILIALLAR -->
+<div class="container hidden" id="sec-branches">
+  <div class="card">
+    <div class="card-title">
+      <span>🏢 Filiallar bo'yicha idishlar harakati (Ketdi / Keldi / Qoldi)</span>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:12px;">
+      <input type="text" id="newBranchName" placeholder="Yangi filial nomi (masalan: Qo'qon filiali)">
+      <button type="button" class="btn btn-primary" id="btnAddBranch">Qo'shish</button>
+    </div>
+    <div class="hint" style="margin-bottom:10px;">
+      <b>Ketdi</b> — filialga yuborilgan idishlar. <b>Keldi</b> — filialdan qaytgan/kelgan idishlar. <b>Qoldi (filialda)</b> = Ketdi − Keldi.
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Filial nomi</th>
+            <th>Qaysi idishlar harakatlandi (Ketdi / Keldi / Qoldi)</th>
+            <th class="num">Jami Ketdi</th>
+            <th class="num">Jami Keldi</th>
+            <th class="num">Filialda Qoldi</th>
+            <th class="num">Amallar</th>
+          </tr>
+        </thead>
+        <tbody id="branchesBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- 4. NARXLAR VA LIST NORMA -->
+<div class="container hidden" id="sec-prices">
+  <div class="card">
+    <div class="card-title">
+      <span>📦 1 Listda nechta idish bor (Norma)</span>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+      <input type="text" id="newDishName" placeholder="Idish nomi (masalan: Choynak)" style="flex:1;min-width:160px;">
+      <input type="number" id="newDishNorm" placeholder="1 listdagi soni (masalan: 8)" inputmode="numeric" style="width:170px;">
+      <button type="button" class="btn btn-primary" id="btnAddDish">Qo'shish</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Idish turi</th>
+            <th class="num">1 List = ? dona</th>
+            <th class="num">Saqlash</th>
+          </tr>
+        </thead>
+        <tbody id="normsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <span>💰 Idish va jarayon narxlari (Standart: 100 so'm)</span>
+      <button type="button" class="btn btn-primary btn-sm" id="btnSaveAllPrices">💾 Barcha narxlarni saqlash</button>
+    </div>
+    <div class="hint" style="margin-bottom:10px;">
+      Har bir idish va har bir jarayon uchun 1 dona narxi. Hozir hammasiga <b>100 so'm</b> qo'yilgan.
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Idish</th>
+            <th>Jarayon</th>
+            <th class="num">Narx (1 dona, so'm)</th>
+            <th class="num">Saqlash</th>
+          </tr>
+        </thead>
+        <tbody id="pricesBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- 5. ISHCHILAR VA SOZLAMALAR -->
+<div class="container hidden" id="sec-workers">
+  <div class="card">
+    <div class="card-title">👷 Ishchilar ro'yxati</div>
+    <div style="display:flex;gap:8px;margin-bottom:12px;">
+      <input type="text" id="newWorkerName" placeholder="Yangi ishchi ismi (masalan: Nigora opa)">
+      <button type="button" class="btn btn-primary" id="btnAddWorker">Qo'shish</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Ism-sharif</th>
+            <th>Bajargan ishlari</th>
+            <th class="num">Dona</th>
+            <th class="num">Ish haqi</th>
+            <th class="num">Avans</th>
+            <th class="num">Qoldiq</th>
+            <th class="num">O'chirish</th>
+          </tr>
+        </thead>
+        <tbody id="workersManageBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⚙️ Boshqaruv</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-blue" id="btnExportSettings">📥 Hisobotni CSV/Excel yuklash</button>
+      <button type="button" class="btn btn-danger" id="btnResetSystem">🗑️ Barcha ma'lumotlarni tozalash</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button type="button" class="nav-item active" data-sec="home" id="nav-home"><span class="ico">🏠</span>Asosiy</button>
+  <button type="button" class="nav-item" data-sec="entry" id="nav-entry"><span class="ico">➕</span>Kiritish</button>
+  <button type="button" class="nav-item" data-sec="branches" id="nav-branches"><span class="ico">🏢</span>Filiallar</button>
+  <button type="button" class="nav-item" data-sec="prices" id="nav-prices"><span class="ico">💰</span>Narx/List</button>
+  <button type="button" class="nav-item" data-sec="workers" id="nav-workers"><span class="ico">👷</span>Ishchilar</button>
+</div>
+
+<script>
+const DEFAULT_DISHES = [
+  { id: "kosa", name: "Kosa", norm: 9 },
+  { id: "katta kosa", name: "Katta kosa", norm: 9 },
+  { id: "piyola", name: "Piyola", norm: 16 },
+  { id: "tovoq", name: "Tovoq", norm: 4 },
+  { id: "0.6", name: "0.6", norm: 9 },
+  { id: "0.7", name: "0.7", norm: 9 },
+  { id: "taqsimcha", name: "Taqsimcha", norm: 4 },
+  { id: "avalniy", name: "Avalniy", norm: 4 },
+  { id: "selyotka", name: "Selyotka", norm: 6 },
+  { id: "0.5", name: "0.5", norm: 10 }
+];
+
+const DEFAULT_PROCESSES = [
+  { id: "chizish", name: "Chizish" },
+  { id: "yuvish", name: "Yuvish" },
+  { id: "qayroqlash", name: "Qayroqlash" },
+  { id: "pechkachi", name: "Pechkachi" },
+  { id: "linya olish", name: "Linya olish" },
+  { id: "loylash", name: "Loylash" },
+  { id: "orqa loylash", name: "Orqa loylash" },
+  { id: "pachkalash", name: "Pachkalash" }
+];
+
+const DEFAULT_WORKERS = [
+  "Gulsanam opa",
+  "Muattar opa",
+  "Xursanoy opa",
+  "Hasanboy",
+  "Nigora opa"
+];
+
+function makeDefaultBranches() {
+  const arr = [];
+  for (let i = 1; i <= 30; i++) {
+    arr.push({ id: i, name: `${i}-filial` });
+  }
+  return arr;
+}
+
+function makeDefaultPrices(dishesList, procsList) {
+  const map = {};
+  dishesList.forEach(d => {
+    map[d.id] = {};
+    procsList.forEach(p => {
+      map[d.id][p.id] = 100;
+    });
+  });
+  return map;
+}
+
+let db = null;
+try {
+  db = JSON.parse(localStorage.getItem("chinni_sex_db_v4"));
+} catch (e) {
+  db = null;
+}
+if (!db || !Array.isArray(db.logs)) {
+  db = {
+    workers: [...DEFAULT_WORKERS],
+    branches: makeDefaultBranches(),
+    dishes: [...DEFAULT_DISHES],
+    processes: [...DEFAULT_PROCESSES],
+    prices: makeDefaultPrices(DEFAULT_DISHES, DEFAULT_PROCESSES),
+    logs: []
+  };
+}
+
+function setStatus(msg) {
+  const el = document.getElementById("quickStatus");
+  if (el) el.textContent = msg;
+}
+
+function saveDB() {
+  try {
+    localStorage.setItem("chinni_sex_db_v4", JSON.stringify(db));
+  } catch (e) {}
+  renderAll();
+}
+
+function fmtNum(n) {
+  return Math.round(n || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+}
+function fmtSum(n) {
+  return fmtNum(n) + " so'm";
+}
+function currentMonthKey() {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+}
+function isToday(iso) {
+  const d = new Date(iso), now = new Date();
+  return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+}
+function isThisMonth(iso) {
+  const d = new Date(iso), now = new Date();
+  return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+}
+
+function insertTemplate(type) {
+  const ta = document.getElementById("quickText");
+  let sampleLine = "Gulsanam opa 100-list piyola chizdi";
+  if (type === "out") sampleLine = "1-filial 50-list kosa bordi";
+  else if (type === "in") sampleLine = "1-filial 20-list kosa keldi";
+  else if (type === "adv") sampleLine = "Gulsanam opa 100000 avans";
+  ta.value = ta.value.trim() ? (ta.value.trim() + "
+" + sampleLine) : sampleLine;
+  ta.focus();
+  setStatus("Shablon qo'shildi: " + sampleLine);
+}
+
+function fillSample() {
+  document.getElementById("quickText").value =
+`Gulsanam opa 400-list tovoq orqasini loyladi
+Xursanoy opa 8400ta piyola yuvdi
+Hasanboy 40-list kosa pechkachi
+Gulsanam opa 200000 avans
+1-filial 120-list katta kosa bordi
+1-filial 20-list katta kosa keldi`;
+  setStatus("Namuna matn qo'yildi. Endi 'Ajratib guruhlarga qo'shish' tugmasini bosing.");
+}
+
+function getDishByName(text) {
+  const t = text.toLowerCase();
+  const sorted = [...db.dishes].sort((a, b) => b.name.length - a.name.length);
+  for (const d of sorted) {
+    if (t.includes(d.name.toLowerCase()) || t.includes(d.id.toLowerCase())) return d;
+  }
+  return db.dishes[0];
+}
+
+function getProcessByName(text) {
+  const t = text.toLowerCase();
+  if (t.includes("chiz")) return db.processes.find(p => p.id === "chizish") || db.processes[0];
+  if (t.includes("yuv")) return db.processes.find(p => p.id === "yuvish") || db.processes[1];
+  if (t.includes("qayroq")) return db.processes.find(p => p.id === "qayroqlash") || db.processes[2];
+  if (t.includes("pechka") || t.includes("sep")) return db.processes.find(p => p.id === "pechkachi") || db.processes[3];
+  if (t.includes("linya")) return db.processes.find(p => p.id === "linya olish") || db.processes[4];
+  if (t.includes("orqa")) return db.processes.find(p => p.id === "orqa loylash") || db.processes[6];
+  if (t.includes("loy")) return db.processes.find(p => p.id === "loylash") || db.processes[5];
+  if (t.includes("pachka")) return db.processes.find(p => p.id === "pachkalash") || db.processes[7];
+  return db.processes[0];
+}
+
+function getUnitPrice(dishId, procId) {
+  if (db.prices && db.prices[dishId] && typeof db.prices[dishId][procId] === "number") {
+    return Number(db.prices[dishId][procId]);
+  }
+  return 100;
+}
+
+function calcPieces(dish, qty, unit) {
+  return unit === "list" ? qty * Number(dish.norm || 1) : qty;
+}
+
+function processQuickText() {
+  const raw = document.getElementById("quickText").value.trim();
+  if (!raw) {
+    setStatus("Avval kamida bitta qator yozing yoki 'Namuna qo'yish' tugmasini bosing.");
+    return;
+  }
+  const lines = raw.split(/?
+/).map(l => l.trim()).filter(Boolean);
+  let added = 0;
+
+  lines.forEach(line => {
+    const lower = line.toLowerCase();
+
+    if (lower.includes("avans")) {
+      const nums = line.match(/\d+/g);
+      const amount = nums ? Number(nums[nums.length - 1]) : 0;
+      if (amount > 0) {
+        let worker = db.workers.find(w => lower.includes(w.toLowerCase()));
+        if (!worker) {
+          const cand = line.replace(/\d+/g, "").replace(/avans/ig, "").trim();
+          worker = cand || db.workers[0] || "Ishchi";
+          if (!db.workers.includes(worker)) db.workers.push(worker);
+        }
+        db.logs.unshift({
+          id: Date.now() + Math.random(),
+          date: new Date().toISOString(),
+          kind: "adv",
+          actor: worker,
+          amount,
+          text: line
+        });
+        added++;
+      }
+      return;
+    }
+
+    const matchedBranch = db.branches.find(b => lower.includes(b.name.toLowerCase()));
+    const isBranchEvent = Boolean(matchedBranch) || lower.includes("filial") || lower.includes("keldi") || lower.includes("ketdi") || lower.includes("bordi");
+    if (isBranchEvent) {
+      let branch = matchedBranch;
+      if (!branch) {
+        const m = lower.match(/(\d+)\s*[- ]*filial/);
+        if (m) branch = db.branches.find(b => b.id === Number(m[1]));
+      }
+      if (!branch) {
+        const bCand = line.split(/\d/)[0].replace(/filial/ig, "").trim();
+        if (bCand) {
+          branch = { id: db.branches.length + 1, name: bCand };
+          db.branches.push(branch);
+        } else {
+          branch = db.branches[0];
+        }
+      }
+
+      const dir = (lower.includes("keldi") && !lower.includes("ketdi") && !lower.includes("bordi")) ? "keldi" : "ketdi";
+      const dish = getDishByName(line);
+      const cleanForQty = line.replace(new RegExp(branch.name.replace(/[.*+?^${}()|[\]\]/g, "\$&"), "i"), " ");
+      const listMatch = cleanForQty.match(/(\d+)\s*[- ]*list/i);
+      const taMatch = cleanForQty.match(/(\d+)\s*(ta|dona)/i);
+      const allNums = cleanForQty.match(/\d+/g);
+
+      let unit = "dona", qty = 0;
+      if (listMatch) { unit = "list"; qty = Number(listMatch[1]); }
+      else if (taMatch) { unit = "dona"; qty = Number(taMatch[1]); }
+      else if (allNums && allNums.length > 0) { qty = Number(allNums[0]); }
+
+      if (qty > 0) {
+        const pieces = calcPieces(dish, qty, unit);
+        db.logs.unshift({
+          id: Date.now() + Math.random(),
+          date: new Date().toISOString(),
+          kind: "branch",
+          actor: branch.name,
+          branchId: branch.id,
+          dir,
+          dishId: dish.id,
+          dishName: dish.name,
+          unit,
+          qty,
+          pieces,
+          amount: 0,
+          text: line
+        });
+        added++;
+      }
+      return;
+    }
+
+    let worker = db.workers.find(w => lower.includes(w.toLowerCase()));
+    if (!worker) {
+      const firstPart = line.split(/\d/)[0].trim();
+      worker = firstPart || db.workers[0] || "Ishchi";
+      if (!db.workers.includes(worker)) db.workers.push(worker);
+    }
+
+    const dish = getDishByName(line);
+    const proc = getProcessByName(line);
+    const listMatch = line.match(/(\d+)\s*[- ]*list/i);
+    const taMatch = line.match(/(\d+)\s*(ta|dona|pechka)/i);
+    const allNums = line.match(/\d+/g);
+
+    let unit = "dona", qty = 0;
+    if (listMatch) { unit = "list"; qty = Number(listMatch[1]); }
+    else if (taMatch) { unit = "dona"; qty = Number(taMatch[1]); }
+    else if (allNums && allNums.length > 0) { qty = Number(allNums[0]); }
+
+    if (qty > 0) {
+      const pieces = calcPieces(dish, qty, unit);
+      const amount = pieces * getUnitPrice(dish.id, proc.id);
+      db.logs.unshift({
+        id: Date.now() + Math.random(),
+        date: new Date().toISOString(),
+        kind: "work",
+        actor: worker,
+        dishId: dish.id,
+        dishName: dish.name,
+        procId: proc.id,
+        procName: proc.name,
+        unit,
+        qty,
+        pieces,
+        amount,
+        text: line
+      });
+      added++;
+    }
+  });
+
+  if (added > 0) {
+    document.getElementById("quickText").value = "";
+    saveDB();
+    setStatus(`${added} ta yozuv muvaffaqiyatli ajratib saqlandi!`);
+  } else {
+    setStatus("Matndan miqdor aniqlanmadi. Masalan: 'Gulsanam opa 100-list piyola chizdi'.");
+  }
+}
+
+function toggleEntryFields() {
+  const kind = document.getElementById("entryKind").value;
+  document.getElementById("grpWorker").classList.toggle("hidden", kind === "branch");
+  document.getElementById("grpBranch").classList.toggle("hidden", kind !== "branch");
+  document.getElementById("grpDir").classList.toggle("hidden", kind !== "branch");
+  document.getElementById("grpDish").classList.toggle("hidden", kind === "adv");
+  document.getElementById("grpProc").classList.toggle("hidden", kind !== "work");
+  document.getElementById("grpUnit").classList.toggle("hidden", kind === "adv");
+  document.getElementById("lblQty").innerText = kind === "adv" ? "Avans summasi (so'm)" : "Miqdor";
+}
+
+function saveManualEntry() {
+  const kind = document.getElementById("entryKind").value;
+  const qty = Number(document.getElementById("entryQty").value);
+  if (!qty || qty <= 0) return setStatus("To'g'ri miqdor yoki summa kiriting.");
+
+  if (kind === "adv") {
+    const worker = document.getElementById("entryWorker").value;
+    db.logs.unshift({
+      id: Date.now() + Math.random(),
+      date: new Date().toISOString(),
+      kind: "adv",
+      actor: worker,
+      amount: qty,
+      text: `${worker} ${qty} avans`
+    });
+  } else if (kind === "branch") {
+    const branchId = Number(document.getElementById("entryBranch").value);
+    const branch = db.branches.find(b => b.id === branchId);
+    const dir = document.getElementById("entryDir").value;
+    const dish = db.dishes.find(d => d.id === document.getElementById("entryDish").value);
+    const unit = document.getElementById("entryUnit").value;
+    const pieces = calcPieces(dish, qty, unit);
+    db.logs.unshift({
+      id: Date.now() + Math.random(),
+      date: new Date().toISOString(),
+      kind: "branch",
+      actor: branch.name,
+      branchId: branch.id,
+      dir,
+      dishId: dish.id,
+      dishName: dish.name,
+      unit,
+      qty,
+      pieces,
+      amount: 0,
+      text: `${branch.name} ${qty}-${unit} ${dish.name} ${dir}`
+    });
+  } else {
+    const worker = document.getElementById("entryWorker").value;
+    const dish = db.dishes.find(d => d.id === document.getElementById("entryDish").value);
+    const proc = db.processes.find(p => p.id === document.getElementById("entryProc").value);
+    const unit = document.getElementById("entryUnit").value;
+    const pieces = calcPieces(dish, qty, unit);
+    const amount = pieces * getUnitPrice(dish.id, proc.id);
+    db.logs.unshift({
+      id: Date.now() + Math.random(),
+      date: new Date().toISOString(),
+      kind: "work",
+      actor: worker,
+      dishId: dish.id,
+      dishName: dish.name,
+      procId: proc.id,
+      procName: proc.name,
+      unit,
+      qty,
+      pieces,
+      amount,
+      text: `${worker} ${qty}-${unit} ${dish.name} ${proc.name}`
+    });
+  }
+
+  document.getElementById("entryQty").value = "";
+  saveDB();
+  switchSec("home");
+  setStatus("Yozuv saqlandi!");
+}
+
+function addWorker() {
+  const inp = document.getElementById("newWorkerName");
+  const name = inp.value.trim();
+  if (!name) return;
+  if (!db.workers.includes(name)) db.workers.push(name);
+  inp.value = "";
+  saveDB();
+}
+
+function deleteWorker(name) {
+  db.workers = db.workers.filter(w => w !== name);
+  saveDB();
+}
+
+function addBranch() {
+  const inp = document.getElementById("newBranchName");
+  const name = inp.value.trim();
+  if (!name) return;
+  const nextId = db.branches.length ? Math.max(...db.branches.map(b => b.id)) + 1 : 1;
+  db.branches.push({ id: nextId, name });
+  inp.value = "";
+  saveDB();
+}
+
+function renameBranch(id) {
+  const b = db.branches.find(x => x.id === id);
+  if (!b) return;
+  const next = prompt("Filial yangi nomini kiriting:", b.name);
+  if (next && next.trim()) {
+    b.name = next.trim();
+    saveDB();
+  }
+}
+
+function deleteBranch(id) {
+  db.branches = db.branches.filter(b => b.id !== id);
+  saveDB();
+}
+
+function addDish() {
+  const nameInp = document.getElementById("newDishName");
+  const normInp = document.getElementById("newDishNorm");
+  const name = nameInp.value.trim();
+  const norm = Number(normInp.value) || 1;
+  if (!name) return;
+  const id = name.toLowerCase();
+  if (!db.dishes.some(d => d.id === id)) {
+    db.dishes.push({ id, name, norm });
+    db.prices[id] = {};
+    db.processes.forEach(p => { db.prices[id][p.id] = 100; });
+  }
+  nameInp.value = "";
+  normInp.value = "";
+  saveDB();
+}
+
+function saveNorm(dishId) {
+  const val = Number(document.getElementById("norm_" + dishId).value);
+  if (!val || val <= 0) return;
+  const d = db.dishes.find(x => x.id === dishId);
+  if (d) d.norm = val;
+  saveDB();
+}
+
+function savePrice(dishId, procId, silent = false) {
+  const key = `${dishId}__${procId}`;
+  const el = document.getElementById("price_" + key);
+  if (!el) return;
+  const val = Number(el.value);
+  if (!db.prices[dishId]) db.prices[dishId] = {};
+  db.prices[dishId][procId] = isNaN(val) ? 100 : val;
+  if (!silent) saveDB();
+}
+
+function saveAllPrices() {
+  db.dishes.forEach(d => {
+    db.processes.forEach(p => savePrice(d.id, p.id, true));
+  });
+  saveDB();
+}
+
+function deleteLog(id) {
+  db.logs = db.logs.filter(l => l.id !== id);
+  saveDB();
+}
+
+function switchSec(sec) {
+  ["home", "entry", "branches", "prices", "workers"].forEach(s => {
+    const secEl = document.getElementById("sec-" + s);
+    if (secEl) secEl.classList.toggle("hidden", s !== sec);
+    const navEl = document.getElementById("nav-" + s);
+    if (navEl) navEl.classList.toggle("active", s === sec);
+  });
+  renderAll();
+}
+
+function renderAll() {
+  const mk = currentMonthKey();
+  document.getElementById("monthBadge").innerText = mk;
+  document.getElementById("tblMonth").innerText = mk;
+
+  document.getElementById("entryWorker").innerHTML = db.workers.map(w => `<option value="${w}">${w}</option>`).join("");
+  document.getElementById("entryBranch").innerHTML = db.branches.map(b => `<option value="${b.id}">${b.name}</option>`).join("");
+  document.getElementById("entryDish").innerHTML = db.dishes.map(d => `<option value="${d.id}">${d.name} (1 list = ${d.norm} ta)</option>`).join("");
+  document.getElementById("entryProc").innerHTML = db.processes.map(p => `<option value="${p.id}">${p.name}</option>`).join("");
+
+  let todayEarned = 0, monthEarned = 0, monthAdv = 0;
+  const wStats = {};
+  db.workers.forEach(w => { wStats[w] = { pieces: 0, lists: 0, earned: 0, adv: 0, tasks: {} }; });
+
+  db.logs.forEach(l => {
+    if (!wStats[l.actor] && l.kind !== "branch") {
+      wStats[l.actor] = { pieces: 0, lists: 0, earned: 0, adv: 0, tasks: {} };
+    }
+    if (l.kind === "work") {
+      if (isToday(l.date)) todayEarned += (l.amount || 0);
+      if (isThisMonth(l.date)) {
+        monthEarned += (l.amount || 0);
+        wStats[l.actor].earned += (l.amount || 0);
+        wStats[l.actor].pieces += (l.pieces || 0);
+        if (l.unit === "list") wStats[l.actor].lists += (l.qty || 0);
+        const tKey = `${l.dishName || "Idish"} • ${l.procName || "Ish"}`;
+        wStats[l.actor].tasks[tKey] = (wStats[l.actor].tasks[tKey] || 0) + (l.pieces || 0);
+      }
+    } else if (l.kind === "adv") {
+      if (isThisMonth(l.date)) {
+        monthAdv += (l.amount || 0);
+        wStats[l.actor].adv += (l.amount || 0);
+      }
+    }
+  });
+
+  document.getElementById("kpiToday").innerText = fmtSum(todayEarned);
+  document.getElementById("kpiEarned").innerText = fmtSum(monthEarned);
+  document.getElementById("kpiAdv").innerText = fmtSum(monthAdv);
+  document.getElementById("kpiRem").innerText = fmtSum(monthEarned - monthAdv);
+
+  const hwBody = document.getElementById("homeWorkersBody");
+  const wEntries = Object.entries(wStats);
+  hwBody.innerHTML = wEntries.length === 0
+    ? `<tr><td colspan="7" class="empty">Ishchilar hali kiritilmagan.</td></tr>`
+    : wEntries.map(([name, st]) => {
+        const taskList = Object.entries(st.tasks).map(([tName, pCount]) => `${tName} (${fmtNum(pCount)} ta)`).join(", ");
+        return `<tr>
+          <td><b>${name}</b></td>
+          <td>${taskList || "<span style='color:var(--muted)'>Hali ish yo'q</span>"}</td>
+          <td class="num">${fmtNum(st.pieces)}</td>
+          <td class="num">${fmtNum(st.lists)}</td>
+          <td class="num">${fmtSum(st.earned)}</td>
+          <td class="num" style="color:var(--danger);">${fmtSum(st.adv)}</td>
+          <td class="num"><b>${fmtSum(st.earned - st.adv)}</b></td>
+        </tr>`;
+      }).join("");
+
+  const rlBody = document.getElementById("recentLogsBody");
+  rlBody.innerHTML = db.logs.length === 0
+    ? `<tr><td colspan="7" class="empty">Hozircha yozuvlar yo'q.</td></tr>`
+    : db.logs.slice(0, 25).map(l => {
+        const d = new Date(l.date);
+        const tStr = `${String(d.getDate()).padStart(2,"0")}.${String(d.getMonth()+1).padStart(2,"0")} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+        let badge = `<span class="pill pill-work">Ish</span>`;
+        let info = `${l.dishName || ""} • ${l.procName || ""}`;
+        let qtyStr = l.unit === "list" ? `${l.qty} list (${l.pieces} ta)` : `${l.qty} ta`;
+        let sumStr = fmtSum(l.amount || 0);
+        if (l.kind === "adv") {
+          badge = `<span class="pill pill-adv">Avans</span>`;
+          info = "Avans berildi";
+          qtyStr = "-";
+          sumStr = `<span style="color:var(--danger);">-${fmtSum(l.amount)}</span>`;
+        } else if (l.kind === "branch") {
+          badge = l.dir === "keldi" ? `<span class="pill pill-in">Filial: Keldi</span>` : `<span class="pill pill-out">Filial: Ketdi</span>`;
+          info = `${l.dishName} (${l.dir})`;
+          sumStr = "-";
+        }
+        return `<tr>
+          <td>${tStr}</td>
+          <td>${badge}</td>
+          <td><b>${l.actor}</b></td>
+          <td>${info}</td>
+          <td class="num">${qtyStr}</td>
+          <td class="num"><b>${sumStr}</b></td>
+          <td class="num"><button type="button" class="btn btn-danger btn-sm" data-del-log="${l.id}">✕</button></td>
+        </tr>`;
+      }).join("");
+
+  document.getElementById("branchesBody").innerHTML = db.branches.map(b => {
+    let totalOut = 0, totalIn = 0;
+    const dishBreakdown = {};
+
+    db.logs.forEach(l => {
+      if (l.kind === "branch" && (l.branchId === b.id || l.actor.toLowerCase() === b.name.toLowerCase())) {
+        const dName = l.dishName || "Idish";
+        if (!dishBreakdown[dName]) dishBreakdown[dName] = { out: 0, in: 0 };
+        const pcs = Number(l.pieces || 0);
+        if (l.dir === "keldi") {
+          totalIn += pcs;
+          dishBreakdown[dName].in += pcs;
+        } else {
+          totalOut += pcs;
+          dishBreakdown[dName].out += pcs;
+        }
+      }
+    });
+
+    const detailLines = Object.entries(dishBreakdown).map(([dName, vals]) => {
+      const remDish = vals.out - vals.in;
+      return `• <b>${dName}</b>: ketdi ${fmtNum(vals.out)} ta, keldi ${fmtNum(vals.in)} ta, <b>qoldi ${fmtNum(remDish)} ta</b>`;
+    });
+
+    return `<tr>
+      <td>${b.id}</td>
+      <td><b>${b.name}</b></td>
+      <td>${detailLines.length ? detailLines.join("<br>") : "<span style='color:var(--muted)'>Harakat yo'q</span>"}</td>
+      <td class="num" style="color:var(--danger);"><b>${fmtNum(totalOut)} ta</b></td>
+      <td class="num" style="color:var(--success);"><b>${fmtNum(totalIn)} ta</b></td>
+      <td class="num"><b>${fmtNum(totalOut - totalIn)} ta</b></td>
+      <td class="num" style="display:flex;gap:4px;justify-content:flex-end;">
+        <button type="button" class="btn btn-light btn-sm" data-rename-branch="${b.id}">Nomlash</button>
+        <button type="button" class="btn btn-danger btn-sm" data-del-branch="${b.id}">✕</button>
+      </td>
+    </tr>`;
+  }).join("");
+
+  document.getElementById("normsBody").innerHTML = db.dishes.map(d => `
+    <tr>
+      <td><b>${d.name}</b></td>
+      <td class="num"><input type="number" id="norm_${d.id}" value="${d.norm}" style="width:90px;display:inline-block;" inputmode="numeric"></td>
+      <td class="num"><button type="button" class="btn btn-primary btn-sm" data-save-norm="${d.id}">Saqlash</button></td>
+    </tr>
+  `).join("");
+
+  const prRows = [];
+  db.dishes.forEach(d => {
+    db.processes.forEach(p => {
+      const key = `${d.id}__${p.id}`;
+      const val = getUnitPrice(d.id, p.id);
+      prRows.push(`
+        <tr>
+          <td><b>${d.name}</b></td>
+          <td>${p.name}</td>
+          <td class="num"><input type="number" id="price_${key}" value="${val}" style="width:110px;display:inline-block;" inputmode="numeric"></td>
+          <td class="num"><button type="button" class="btn btn-primary btn-sm" data-save-price-d="${d.id}" data-save-price-p="${p.id}">Saqlash</button></td>
+        </tr>
+      `);
+    });
+  });
+  document.getElementById("pricesBody").innerHTML = prRows.join("");
+
+  document.getElementById("workersManageBody").innerHTML = db.workers.map((w, idx) => {
+    const st = wStats[w] || { pieces: 0, earned: 0, adv: 0, tasks: {} };
+    const taskList = Object.entries(st.tasks).map(([tName, pCount]) => `${tName} (${fmtNum(pCount)} ta)`).join(", ");
+    return `<tr>
+      <td><b>${w}</b></td>
+      <td>${taskList || "-"}</td>
+      <td class="num">${fmtNum(st.pieces)}</td>
+      <td class="num">${fmtSum(st.earned)}</td>
+      <td class="num">${fmtSum(st.adv)}</td>
+      <td class="num"><b>${fmtSum(st.earned - st.adv)}</b></td>
+      <td class="num"><button type="button" class="btn btn-danger btn-sm" data-del-worker-idx="${idx}">O'chirish</button></td>
+    </tr>`;
+  }).join("");
+}
+
+function exportCSV() {
+  if (db.logs.length === 0) return setStatus("Eksport qilish uchun yozuvlar yo'q.");
+  let csv = "Sana,Turi,Ishchi/Filial,Idish,Jarayon,Birlik,Miqdor,Dona,Summa (so'm),Matn
+";
+  db.logs.forEach(l => {
+    csv += `"${l.date}","${l.kind}","${l.actor || ""}","${l.dishName || ""}","${l.procName || ""}","${l.unit || ""}","${l.qty || ""}","${l.pieces || ""}","${l.amount || 0}","${(l.text || "").replace(/"/g, "")}"
+`;
+  });
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `chinni_sex_hisobot_${currentMonthKey()}.csv`;
+  a.click();
+}
+
+function resetSystem() {
+  try { localStorage.removeItem("chinni_sex_db_v4"); } catch (e) {}
+  location.reload();
+}
+
+// Event bindings
+document.getElementById("btnSample").addEventListener("click", fillSample);
+document.getElementById("chipWork").addEventListener("click", () => insertTemplate("work"));
+document.getElementById("chipOut").addEventListener("click", () => insertTemplate("out"));
+document.getElementById("chipIn").addEventListener("click", () => insertTemplate("in"));
+document.getElementById("chipAdv").addEventListener("click", () => insertTemplate("adv"));
+document.getElementById("btnProcess").addEventListener("click", processQuickText);
+document.getElementById("btnGoWorkers").addEventListener("click", () => switchSec("workers"));
+document.getElementById("btnExportHome").addEventListener("click", exportCSV);
+document.getElementById("btnExportSettings").addEventListener("click", exportCSV);
+document.getElementById("btnResetSystem").addEventListener("click", resetSystem);
+
+document.getElementById("entryKind").addEventListener("change", toggleEntryFields);
+document.getElementById("btnSaveManual").addEventListener("click", saveManualEntry);
+document.getElementById("btnAddBranch").addEventListener("click", addBranch);
+document.getElementById("btnAddDish").addEventListener("click", addDish);
+document.getElementById("btnSaveAllPrices").addEventListener("click", saveAllPrices);
+document.getElementById("btnAddWorker").addEventListener("click", addWorker);
+
+document.querySelectorAll(".nav-item[data-sec]").forEach(btn => {
+  btn.addEventListener("click", () => switchSec(btn.getAttribute("data-sec")));
+});
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button");
+  if (!t) return;
+  if (t.hasAttribute("data-del-log")) {
+    deleteLog(Number(t.getAttribute("data-del-log")));
+  } else if (t.hasAttribute("data-rename-branch")) {
+    renameBranch(Number(t.getAttribute("data-rename-branch")));
+  } else if (t.hasAttribute("data-del-branch")) {
+    deleteBranch(Number(t.getAttribute("data-del-branch")));
+  } else if (t.hasAttribute("data-save-norm")) {
+    saveNorm(t.getAttribute("data-save-norm"));
+  } else if (t.hasAttribute("data-save-price-d")) {
+    savePrice(t.getAttribute("data-save-price-d"), t.getAttribute("data-save-price-p"));
+  } else if (t.hasAttribute("data-del-worker-idx")) {
+    const idx = Number(t.getAttribute("data-del-worker-idx"));
+    const name = db.workers[idx];
+    if (name) deleteWorker(name);
+  }
+});
+
+renderAll();
+</script>
+</body>
+</html>
